@@ -22,55 +22,66 @@
 
 ---
 
-## System & Deployment Architecture
+##  System & Deployment Architecture
 
-> How AcademicPal's components interact and are deployed.
+> Visualizing how AcademicPal's components interact and are deployed. Dark-themed for clarity and modern aesthetics.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "clusterBkg": "#ffffff", "clusterBorder": "#000000", "titleColor": "#000000", "edgeLabelBackground": "#ffffff"}, "flowchart": {"curve": "linear", "nodeSpacing": 40, "rankSpacing": 60}}}%%
-flowchart TB
-    User(["User Browser"])
-
-    subgraph FE["Frontend · Next.js + TypeScript"]
-        direction LR
-        UI["React UI<br/>Tailwind · shadcn/ui · Framer Motion"]
-        AuthClient["Firebase Auth Client<br/>Google / GitHub"]
-        SocketClient["Socket.io Client<br/>Live Chat"]
+%%{init: {"theme": "dark", "themeVariables": {"background": "#111111", "primaryColor": "#1e1e1e", "primaryTextColor": "#ffffff", "primaryBorderColor": "#ffffff", "lineColor": "#ffffff", "secondaryColor": "#1a1a1a", "tertiaryColor": "#0d0d0d", "clusterBkg": "#1a1a1a", "titleColor": "#ffffff", "edgeLabelBackground": "#111111"}}}%%
+graph TB
+    subgraph Client[" Client"]
+        Browser["User Browser"]
     end
 
-    subgraph BE["Backend"]
-        direction LR
-        API["Next.js API Routes<br/>/api/*"]
-        Socket["Socket.io Server"]
+    subgraph FE[" Frontend — Next.js 16 + TypeScript"]
+        UI["React UI Components\nTailwind CSS · ShadCN · Framer Motion"]
+        AuthClient["Firebase Auth Client\nGoogle / GitHub OAuth"]
+        SocketClient["Socket.io Client\nReal-time Chat"]
     end
 
-    subgraph AI["AI Services"]
-        direction LR
-        RAG["Notes Q&A (RAG)<br/>FastAPI"]
-        ML["Notes Finder Model<br/>Python"]
-        Gemini["Google Gemini API"]
+    subgraph BE[" Backend — Next.js API Routes (Serverless)"]
+        APIRoutes["API Routes /api/*\nREST Endpoints"]
+        SocketServer["Socket.io Server\nReal-time Events"]
     end
 
-    subgraph DATA["Data Layer"]
-        direction LR
-        Mongo[("MongoDB")]
-        Firebase[("Firebase<br/>Auth + Firestore")]
-        Vectors[("In-memory<br/>Vector Store")]
+    subgraph AI[" AI & ML"]
+        GeminiAPI["Google Gemini API\nAI Chatbot & Content"]
+        NotesQAService["Notes Q&A Service (RAG)\nFastAPI + Embeddings"]
+        MLHandler["ML Model Handler\nPython Environment"]
     end
 
-    User -->|HTTPS| UI
+    subgraph DB[" Data Layer"]
+        MongoDB[("MongoDB\nUsers · Blogs · Forums\nFlashcards · Plans")]
+        FirestoreDB[("Firebase Firestore\nReal-time & Auth Data")]
+        NotesStore[("Notes Vector Store\nIn-memory embeddings")]
+    end
+
+    subgraph Deploy[" Deployment & DevOps"]
+        Vercel["Vercel\nProduction Hosting + CDN"]
+        Docker["Docker\nContainerization"]
+        CI["GitHub Actions\nCI/CD Pipeline"]
+    end
+
+    Browser -->|HTTPS| UI
     UI --> AuthClient
     UI --> SocketClient
-    UI -->|REST| API
-    AuthClient <-->|OAuth| Firebase
-    SocketClient <-->|WebSocket| Socket
-    Socket --> Firebase
-    API -->|Mongoose| Mongo
-    API -->|Chat| Gemini
-    API -->|Questions| RAG
-    API -->|Search| ML
-    RAG -->|Embed + answer| Gemini
-    RAG --> Vectors
+    UI -->|API calls| APIRoutes
+    AuthClient <-->|OAuth| FirestoreDB
+    SocketClient <-->|WebSocket| SocketServer
+    APIRoutes -->|Mongoose ODM| MongoDB
+    APIRoutes -->|AI Requests| GeminiAPI
+    APIRoutes -->|Notes Q&A| NotesQAService
+    APIRoutes -->|ML Inference| MLHandler
+    MLHandler --> MongoDB
+    NotesQAService -->|Embeddings + Answers| GeminiAPI
+    NotesQAService --> NotesStore
+    SocketServer --> FirestoreDB
+    CI -->|Build & Test| Docker
+    CI -->|Auto Deploy| Vercel
+    Docker -->|Container| Vercel
+
+```
+make this arcitrucire better on;y whiite and black colro ocmbo
 ```
 
 ### Delivery Pipeline
