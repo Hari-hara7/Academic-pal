@@ -81,18 +81,7 @@ graph TB
     Docker -->|Container| Vercel
 
 ```
-make this arcitrucire better on;y whiite and black colro ocmbo
-```
 
-### Delivery Pipeline
-
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#000000", "lineColor": "#000000", "edgeLabelBackground": "#ffffff"}}}%%
-flowchart LR
-    Repo["GitHub Repo"] --> Scan["GitHub Actions<br/>Checkmarx Scan"]
-    Repo --> Vercel["Vercel<br/>Hosting + CDN"]
-    Repo --> Docker["Docker Image<br/>Alternative / self-host"]
-```
 
 ###  Architecture Components
 
