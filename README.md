@@ -277,54 +277,449 @@ GitHub Actions   →  CI/CD pipelines
 ##  Project Structure
 
 ```
-academicpal/
-├── app/                          # Next.js App Router
-│   ├── home/                     # Main dashboard
-│   ├── chat/                     # Real-time chat
-│   ├── ai-assistant/             # AI chatbot
-│   ├── upload/                   # Resource upload
-│   ├── profile/                  # User profile
-│   ├── settings/                 # User settings
-│   ├── dashboard/                # User dashboard
-│   │   ├── flashcards/           # Flashcard CRUD
-│   │   ├── study-planner/        # Study planning
-│   │   ├── timetable/            # Schedule management
-│   │   ├── blogs/                # Blog system
-│   │   ├── forum/                # Discussion forums
-│   │   ├── mind-map/             # Mind map creator
-│   │   ├── study-groups/         # Group collaboration
-│   │   ├── study-reminders/      # Reminder system
-│   │   ├── tutoring/             # Peer tutoring
-│   │   └── performance-analytics/
-│   │
-│   └── api/                      # API Routes
-│       ├── auth/                 # Authentication endpoints
-│       ├── ai/                   # AI chat endpoint
-│       ├── blogs/                # Blog CRUD
-│       ├── flashcards/           # Flashcard CRUD
-│       ├── forum/                # Forum endpoints
-│       ├── mind-map/             # Mind map CRUD
-│       ├── study-groups/         # Group management
-│       ├── study-planner/        # Planner CRUD
-│       ├── study-reminders/      # Reminder CRUD
-│       ├── timetable/            # Timetable CRUD
-│       ├── tutoring/             # Tutoring system
-│       └── performance-analytics/
-│
-├── components/                   # React components
-│   ├── ui/                       # ShadCN UI components
-│   ├── magicui/                  # Custom UI effects
-│   └── eldoraui/                 # Additional UI components
-│
-├── context/                      # React Context providers
-│   └── AuthContext.tsx           # Global auth state
-│
-├── hooks/                        # Custom React hooks
-├── lib/                          # Utility functions
-├── models/                       # Data models
-├── public/                       # Static assets
-├── services/                     # External service configs
-└── types/                        # TypeScript definitions
+hari-hara7-academic-pal/
+├── README.md
+├── CODE_OF_CONDUCT.md
+├── LICENSE
+├── renovate.json
+├── SECURITY.md
+├── academicpal/
+│   ├── README.md
+│   ├── components.json
+│   ├── Dockerfile
+│   ├── eslint.config.mjs
+│   ├── next.config.js
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── postcss.config.mjs
+│   ├── release.config.js
+│   ├── tsconfig.json
+│   ├── .dockerignore
+│   ├── app/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── about/
+│   │   │   └── page.tsx
+│   │   ├── ai-assistant/
+│   │   │   └── page.tsx
+│   │   ├── api/
+│   │   │   ├── ai/
+│   │   │   │   └── chat/
+│   │   │   │       └── route.ts
+│   │   │   ├── auth/
+│   │   │   │   ├── login/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── logout/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── register/
+│   │   │   │       └── route.ts
+│   │   │   ├── blogs/
+│   │   │   │   ├── comment/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── route.ts
+│   │   │   │   ├── get-all/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get-one/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── route.ts
+│   │   │   │   └── vote/
+│   │   │   │       └── route.ts
+│   │   │   ├── flashcards/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── update/
+│   │   │   │       └── route.ts
+│   │   │   ├── forum/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── reply/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── thread/
+│   │   │   │       └── route.ts
+│   │   │   ├── mind-map/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── update/
+│   │   │   │       └── route.ts
+│   │   │   ├── notes-finder/
+│   │   │   │   └── search/
+│   │   │   │       └── route.ts
+│   │   │   ├── notes-qa/
+│   │   │   │   ├── ask/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── upload/
+│   │   │   │       └── route.ts
+│   │   │   ├── performance-analytics/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── update/
+│   │   │   │       └── route.ts
+│   │   │   ├── study-groups/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── getById/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── join/
+│   │   │   │       └── route.ts
+│   │   │   ├── study-planner/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── update/
+│   │   │   │       └── route.ts
+│   │   │   ├── study-reminders/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── update/
+│   │   │   │       └── route.ts
+│   │   │   ├── timetable/
+│   │   │   │   ├── create/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── route.ts
+│   │   │   │   ├── get/
+│   │   │   │   │   └── route.ts
+│   │   │   │   └── update/
+│   │   │   │       └── route.ts
+│   │   │   └── tutoring/
+│   │   │       ├── sessions/
+│   │   │       │   ├── create/
+│   │   │       │   │   └── route.ts
+│   │   │       │   ├── feedback/
+│   │   │       │   │   └── route.ts
+│   │   │       │   └── my/
+│   │   │       │       └── route.ts
+│   │   │       └── tutors/
+│   │   │           ├── create/
+│   │   │           │   └── route.ts
+│   │   │           ├── list/
+│   │   │           │   └── route.ts
+│   │   │           └── register/
+│   │   │               └── route.ts
+│   │   ├── chat/
+│   │   │   └── page.tsx
+│   │   ├── contact/
+│   │   │   └── page.tsx
+│   │   ├── dashboard/
+│   │   │   ├── DashboardClient.tsx
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   │   ├── blogs/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── [id]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── create/
+│   │   │   │       └── page.tsx
+│   │   │   ├── flashcards/
+│   │   │   │   ├── layout.tsx
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── create/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   └── edit/
+│   │   │   │       └── [id]/
+│   │   │   │           └── page.tsx
+│   │   │   ├── forum/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── [id]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── create/
+│   │   │   │       └── page.tsx
+│   │   │   ├── mind-map/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── create/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   ├── edit/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   └── view/
+│   │   │   │       └── [id]/
+│   │   │   │           └── page.tsx
+│   │   │   ├── performance-analytics/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── create/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   └── edit/
+│   │   │   │       └── [id]/
+│   │   │   │           └── page.tsx
+│   │   │   ├── study-groups/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── [id]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── create/
+│   │   │   │       └── page.tsx
+│   │   │   ├── study-planner/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── create/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   └── edit/
+│   │   │   │       └── [id]/
+│   │   │   │           └── page.tsx
+│   │   │   ├── study-reminders/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── create/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   └── edit/
+│   │   │   │       └── [id]/
+│   │   │   │           └── page.tsx
+│   │   │   ├── timetable/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── create/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── delete/
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       └── page.tsx
+│   │   │   │   └── edit/
+│   │   │   │       └── [id]/
+│   │   │   │           └── page.tsx
+│   │   │   └── tutoring/
+│   │   │       ├── page.tsx
+│   │   │       ├── become/
+│   │   │       │   └── page.tsx
+│   │   │       ├── feedback/
+│   │   │       │   └── [sessionId]/
+│   │   │       │       └── page.tsx
+│   │   │       ├── find-tutor/
+│   │   │       │   └── page.tsx
+│   │   │       ├── my-sessions/
+│   │   │       │   └── page.tsx
+│   │   │       └── schedule/
+│   │   │           └── [tutorId]/
+│   │   │               └── page.tsx
+│   │   ├── dashboardd/
+│   │   │   └── page.tsx
+│   │   ├── fast-api/
+│   │   │   └── page.tsx
+│   │   ├── home/
+│   │   │   └── page.tsx
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   ├── notes-finder/
+│   │   │   └── page.tsx
+│   │   ├── notes-qa/
+│   │   │   └── page.tsx
+│   │   ├── privacy-policy/
+│   │   │   └── page.tsx
+│   │   ├── profile/
+│   │   │   └── page.tsx
+│   │   ├── register/
+│   │   │   └── page.tsx
+│   │   ├── roadmaps/
+│   │   │   └── page.tsx
+│   │   ├── settings/
+│   │   │   └── page.tsx
+│   │   ├── signup/
+│   │   │   └── page.tsx
+│   │   ├── terms-and-conditions/
+│   │   │   └── page.tsx
+│   │   └── upload/
+│   │       └── page.tsx
+│   ├── components/
+│   │   ├── About.tsx
+│   │   ├── AdminPanel.tsx
+│   │   ├── Auth.tsx
+│   │   ├── BottomNav.tsx
+│   │   ├── Chat.tsx
+│   │   ├── ChatbotDemo.tsx
+│   │   ├── ChatBox.tsx
+│   │   ├── ChatInput.tsx
+│   │   ├── ChatMessage.tsx
+│   │   ├── Contact.tsx
+│   │   ├── Contact2.tsx
+│   │   ├── Faq.tsx
+│   │   ├── FeedbackForm.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Footerhome.tsx
+│   │   ├── Glow.tsx
+│   │   ├── GoogleGeminiEffectDemo.tsx
+│   │   ├── Header.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── Home.tsx
+│   │   ├── HowItWorks.tsx
+│   │   ├── KeyFeatures.tsx
+│   │   ├── LatestBlog.tsx
+│   │   ├── LoginFooter.tsx
+│   │   ├── MarqueeDemo.tsx
+│   │   ├── MessageBubble.tsx
+│   │   ├── NavBar.tsx
+│   │   ├── Navbar2.tsx
+│   │   ├── NewsletterSignup.tsx
+│   │   ├── PopularResources.tsx
+│   │   ├── Profile.tsx
+│   │   ├── ProtectedRoute.tsx
+│   │   ├── ResourceCard.tsx
+│   │   ├── RoadmapForm.tsx
+│   │   ├── RoadmapList.tsx
+│   │   ├── Settings.tsx
+│   │   ├── SignInPage.tsx
+│   │   ├── Support.tsx
+│   │   ├── Testimonal.tsx
+│   │   ├── TimelineDemo.tsx
+│   │   ├── Turnstile.tsx
+│   │   ├── Workit.tsx
+│   │   ├── eldoraui/
+│   │   │   ├── gitstarbutton.tsx
+│   │   │   └── staticstepper.tsx
+│   │   ├── magicui/
+│   │   │   ├── animated-shiny-text.tsx
+│   │   │   ├── border-beam.tsx
+│   │   │   ├── magic-card.tsx
+│   │   │   ├── marquee.tsx
+│   │   │   ├── meteors.tsx
+│   │   │   ├── neon-gradient-card.tsx
+│   │   │   ├── shine-border.tsx
+│   │   │   └── sparkles-text.tsx
+│   │   └── ui/
+│   │       ├── 3d-marquee.tsx
+│   │       ├── accordion.tsx
+│   │       ├── avatar.tsx
+│   │       ├── badge.tsx
+│   │       ├── bento-grid.tsx
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── checkbox.tsx
+│   │       ├── dialog.tsx
+│   │       ├── dropdown-menu.tsx
+│   │       ├── glowing-effect.tsx
+│   │       ├── google-gemini-effect.tsx
+│   │       ├── input.tsx
+│   │       ├── label.tsx
+│   │       ├── progress.tsx
+│   │       ├── select.tsx
+│   │       ├── separator.tsx
+│   │       ├── sheet.tsx
+│   │       ├── skeleton.tsx
+│   │       ├── switch.tsx
+│   │       ├── tabs.tsx
+│   │       ├── textarea.tsx
+│   │       └── timeline.tsx
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   ├── hooks/
+│   │   └── useFirebaseAuth.ts
+│   ├── lib/
+│   │   ├── auth.ts
+│   │   ├── db.ts
+│   │   ├── firebase.ts
+│   │   ├── geminiClient.ts
+│   │   ├── hash.ts
+│   │   ├── middleware.ts
+│   │   ├── notesStore.ts
+│   │   ├── notesText.ts
+│   │   ├── socket.ts
+│   │   ├── socketServer.ts
+│   │   ├── time.ts
+│   │   ├── turnstile.ts
+│   │   └── utils.ts
+│   ├── models/
+│   │   ├── Blog.ts
+│   │   ├── Flashcard.ts
+│   │   ├── ForumPost.ts
+│   │   ├── MindMap.ts
+│   │   ├── Session.ts
+│   │   ├── StudyGroup.ts
+│   │   ├── StudyReminder.ts
+│   │   ├── StudySession.ts
+│   │   ├── StudyTask.ts
+│   │   ├── Timetable.ts
+│   │   ├── Tutor.ts
+│   │   └── User.ts
+│   ├── notes-qa-service/
+│   │   ├── README.md
+│   │   ├── main.py
+│   │   └── requirements.txt
+│   ├── public/
+│   │   ├── manifest.json
+│   │   ├── roadmap.webp
+│   │   ├── robots.txt
+│   │   ├── sitemap.xml
+│   │   ├── sw.js
+│   │   └── workbox-4754cb34.js
+│   ├── services/
+│   │   └── firebaseConfig.ts
+│   └── types/
+│       ├── blog.ts
+│       ├── chat.ts
+│       ├── forum.ts
+│       ├── mindMap.ts
+│       ├── resource.d.ts
+│       ├── session.ts
+│       ├── studyGroup.ts
+│       ├── studyReminder.ts
+│       ├── studySession.ts
+│       ├── studyTask.ts
+│       ├── timetable.ts
+│       ├── tutor.ts
+│       └── user.ts
+├── ML model/
+│   ├── Academicpal chatbot1styear - Sheet1.csv
+│   ├── app.py
+│   ├── mod.ipynb
+│   ├── requirements.txt
+│   ├── requirements_backup.txt
+│   ├── model/
+│   │   ├── __init__.py
+│   │   ├── ml_notes_finder_model.py
+│   │   └── myenv/
+│   │       ├── pyvenv.cfg
+│   │       └── Scripts/
+│   │           ├── activate
+│   │           ├── activate.bat
+│   │           ├── Activate.ps1
+│   │           └── deactivate.bat
+│   └── templates/
+│       └── index.html
+├── notes-qa-service/
+│   ├── README.md
+│   ├── main.py
+│   ├── requirements.txt
+│   └── runtime.txt
+└── .github/
+    ├── dependabot.yml
+    └── workflows/
+        └── checkmarx.yml
 ```
 
 ---
