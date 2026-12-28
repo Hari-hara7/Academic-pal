@@ -171,17 +171,6 @@ JWT_SECRET=your_jwt_secret
 
 ---
 
-##  Overview
-
-**AcademicPal** is a comprehensive full-stack web application designed to empower B.Tech students with AI-powered study tools, real-time collaboration, and community-driven academic resources. Built with modern technologies and a student-first approach.
-
-<div align="center">
-
-|  Smart Learning | Collaboration |  Analytics |  Secure Auth |
-|:---:|:---:|:---:|:---:|
-| AI-powered search | Real-time chat | Performance tracking | Firebase + OAuth |
-
-</div>
 
 ---
 
